@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.predictor_core import predict_bytes
+from src.predictor_core import MODEL_PATH, predict_bytes
 
 app = FastAPI(
     title="DeepGuard API",
@@ -35,7 +35,7 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model_loaded": True}
+    return {"status": "ok", "model_file_present": MODEL_PATH.is_file()}
 
 
 @app.post("/predict")
