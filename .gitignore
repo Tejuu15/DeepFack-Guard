@@ -52,3 +52,5 @@ train_efficientnet_100k.py
 src/*
 !src/app.py
 !src/predict_efficientnet.py
+!src/predictor_core.py
+!src/__init__.py
