@@ -80,7 +80,7 @@ export default function App() {
           <div className="panel upload-panel">
             <div className="panel-heading"><div><span className="step">01</span><h2>Image input</h2></div><span className="subtle-label">UPLOAD MEDIA</span></div>
             {!file ? (
-              <label className="dropzone" htmlFor="image-input">
+              <label className="dropzone" htmlFor="image-input" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); chooseFile(e.dataTransfer.files?.[0]); }}>
                 <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => chooseFile(e.target.files?.[0])}/>
                 <span className="upload-icon"><UploadCloud size={27}/></span>
                 <strong>Drop an image here</strong>
@@ -103,7 +103,7 @@ export default function App() {
           <div className="panel result-panel">
             <div className="panel-heading"><div><span className="step">02</span><h2>Analysis result</h2></div><span className="subtle-label">MODEL OUTPUT</span></div>
             {!result ? (
-              <div className="empty-state"><div className="scan-art"><div className="scan-ring ring-one"/><div className="scan-ring ring-two"/><ScanFace size={45}/><span className="scan-cross cross-a"/><span className="scan-cross cross-b"/></div><strong>Awaiting image analysis</strong><p>Upload an image and run the model to see the classification and confidence breakdown.</p><div className="empty-rule"><span/> MODEL READY <span/></div></div>
+              <div className="empty-state"><div className="scan-art"><div className="scan-ring ring-one"/><div className="scan-ring ring-two"/><ScanFace size={45}/><span className="scan-cross cross-a"/><span className="scan-cross cross-b"/></div><strong>Awaiting image analysis</strong><p>Upload an image and run the model to see the classification and confidence breakdown.</p><div className="empty-rule"><span/> READY TO UPLOAD <span/></div></div>
             ) : (
               <div className="result-content">
                 <div className={`verdict ${result.result === "REAL" ? "real" : "fake"}`}>
