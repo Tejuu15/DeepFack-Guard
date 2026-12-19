@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+dataset/
+dataset_raw/
+additional_dataset/
+dataset_100k/
+ai_generated_test_4000/
+external_test_8000/
+demo_pic/
+test_images/
+test_videos/
+archive.zip
+frontend/
