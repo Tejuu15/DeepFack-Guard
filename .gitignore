@@ -1,0 +1,54 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Datasets and test images
+dataset/
+dataset_raw/
+additional_dataset/
+dataset_100k/
+ai_generated_test_4000/
+external_test_8000/
+demo_pic/
+test_images/
+test_videos/
+
+# Archives
+*.zip
+
+# Ignore all models except production model
+models/*
+!models/deepfake_efficientnet_100k_best.keras
+
+# Experimental training and evaluation scripts
+build_100k_dataset.py
+build_ai_test.py
+build_external_test.py
+copy_deepfakeface.py
+download_deepfakedetection.py
+download_deepfakeface.py
+evaluate_100k_model.py
+evaluate_ai_test.py
+evaluate_ai_test_old.py
+evaluate_external_old.py
+evaluate_external_test.py
+test_dff_model.py
+threshold_analysis_100k.py
+train_efficientnet_100k.py
+
+# Keep only production application files
+src/*
+!src/app.py
+!src/predict_efficientnet.py
